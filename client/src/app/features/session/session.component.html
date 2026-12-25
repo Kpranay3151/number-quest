@@ -7,8 +7,11 @@
       misses() ? ' · missed skills return in Review tomorrow' : ''
     }}
   </p>
+  @if (!outcome.passed) {
+    <p><b>You need 80% on the first try to move on. Take it again with new questions.</b></p>
+  }
   <button type="button" class="w go" (click)="quit()">
-    {{ outcome.passed ? 'Continue' : 'Practise and retry later' }}
+    {{ outcome.passed ? 'Continue' : 'Try again' }}
   </button>
 } @else if (outOfLives()) {
   <app-stats-bar />

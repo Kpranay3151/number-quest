@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { TRACK_CHAPTER_IDS, WORLDS } from '../../content/tracks';
+import { PASS_SHARE, TRACK_CHAPTER_IDS, WORLDS } from '../../content/tracks';
 import { ProgressService } from '../../core/services/progress.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionService } from '../../core/services/session.service';
@@ -135,7 +135,7 @@ export class TrailComponent {
       steps: this.bank.mix(skills, isFinal ? 30 : 20, 3),
       title: 'Exam',
       strict: true,
-      pass: 0.8,
+      pass: PASS_SHARE,
       returnTo: ['/'],
       key
     });

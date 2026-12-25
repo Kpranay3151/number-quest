@@ -18,3 +18,6 @@ export const WORLDS = [
   { name: 'Remainder reef', summary: 'Clocks, powers and inverses', from: 4, to: 8 },
   { name: 'Summit of proofs', summary: 'The hardest ideas', from: 8, to: 11 }
 ];
+
+/** Share of first-try answers needed to move on from any quiz, set, challenge or test. */
+export const PASS_SHARE = 0.8;

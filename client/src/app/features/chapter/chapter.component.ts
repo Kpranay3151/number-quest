@@ -3,12 +3,11 @@ import { RouterLink } from '@angular/router';
 import { LESSONS } from '../../content/lessons';
 import { PUZZLES } from '../../content/puzzles';
 import { infoCard } from '../../content/questions';
-import { FOUNDATION_CHAPTER_ID } from '../../content/tracks';
+import { FOUNDATION_CHAPTER_ID, PASS_SHARE } from '../../content/tracks';
 import { ProgressService } from '../../core/services/progress.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionService } from '../../core/services/session.service';
-import { SessionConfig } from '../../core/models';
-import { shuffle } from '../../core/utils/math';
+import { Chapter, Question, SessionConfig } from '../../core/models';
 import { StatsBarComponent } from '../../shared/stats-bar.component';
 
 interface ChapterStep {
@@ -41,7 +40,9 @@ interface ChapterStep {
         </button>
       }
     </div>
-    <p class="mute">The lessons open practice. Two practice sets open the challenge, then the test.</p>
+    <p class="mute">
+      Score 80% to move on. Pass the lesson quiz to open practice, two sets for the challenge, then the test.
+    </p>
   `
 })
 export class ChapterComponent {
@@ -73,8 +74,9 @@ export class ChapterComponent {
       locked: false,
       start: () =>
         start({
-          steps: [...LESSONS[id].map(infoCard), ...this.bank.mix(skills, 3, 1)],
-          done: () => this.progressService.updateChapter(id, (draft) => (draft.read = true))
+          steps: [...LESSONS[id].map(infoCard), ...this.bank.mix(skills, 5, 1)],
+          pass: PASS_SHARE,
+          done: (_, passed) => this.progressService.updateChapter(id, (draft) => (draft.read ||= passed))
         })
     };
 
@@ -98,7 +100,9 @@ export class ChapterComponent {
         const difficulty = Math.min(3, 1 + Math.floor(record.sets / Math.max(1, chapter.days / 3)));
         start({
           steps: this.bank.mix(skills, 10, difficulty),
-          done: () => this.progressService.updateChapter(id, (draft) => draft.sets++)
+          pass: PASS_SHARE,
+          done: (_, passed) =>
+            this.progressService.updateChapter(id, (draft) => (draft.sets += passed ? 1 : 0))
         });
       }
     };
@@ -110,23 +114,24 @@ export class ChapterComponent {
       locked: !(progress.free || record.sets >= 2),
       start: () =>
         start({
-          steps: [...shuffle(chapter.hard), ...this.bank.mix(skills, 6, 3)],
+          steps: this.withHardProblems(chapter, skills),
           lives: 3,
           strict: true,
-          done: () => this.progressService.updateChapter(id, (draft) => (draft.boss = true))
+          pass: PASS_SHARE,
+          done: (_, passed) => this.progressService.updateChapter(id, (draft) => (draft.boss ||= passed))
         })
     };
 
     const test: ChapterStep = {
       mark: '4',
-      title: 'Chapter test: pass at 80%' + (record.best ? ` (best ${record.best}%)` : ''),
+      title: 'Chapter test' + (record.best ? ` (best ${record.best}%)` : ''),
       done: record.pass,
       locked: !(progress.free || record.boss),
       start: () =>
         start({
           steps: this.bank.mix(skills, 12, (i) => (i < 4 ? 2 : 3)),
           strict: true,
-          pass: 0.8,
+          pass: PASS_SHARE,
           done: (score, passed) =>
             this.progressService.updateChapter(id, (draft) => {
               draft.best = Math.max(draft.best, score);
@@ -137,4 +142,10 @@ export class ChapterComponent {
 
     return [learn, ...puzzles, practise, challenge, test];
   });
+
+  /** Unused hand-written problems first, topped up with generated ones. */
+  private withHardProblems(chapter: Chapter, skills: string[]): Question[] {
+    const hard = this.bank.takeHard(chapter);
+    return [...hard, ...this.bank.mix(skills, 10 - hard.length, 3)];
+  }
 }

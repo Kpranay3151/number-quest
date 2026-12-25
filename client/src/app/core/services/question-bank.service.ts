@@ -4,6 +4,14 @@ import { Chapter, Difficulty, Generator, Question } from '../models';
 import { dayKey } from '../utils/date';
 import { shuffle } from '../utils/math';
 import { ProgressService } from './progress.service';
+import { SeenQuestionsService } from './seen-questions.service';
+
+/** Draws tried at each difficulty before a topic counts as used up. */
+const ATTEMPTS = 80;
+const DIFFICULTIES: Difficulty[] = [1, 2, 3];
+
+const fingerprint = (question: Question): string =>
+  question.kind === 'mcq' ? `${question.text}|${[...question.options].sort().join('|')}` : question.text;
 
 const chapterIdOf = (skillId: string): number => Number(skillId.split('.')[0]);
 
@@ -11,6 +19,7 @@ const chapterIdOf = (skillId: string): number => Number(skillId.split('.')[0]);
 @Injectable({ providedIn: 'root' })
 export class QuestionBankService {
   private readonly progressService = inject(ProgressService);
+  private readonly seen = inject(SeenQuestionsService);
   private readonly generators = new Map<string, Generator>(
     CHAPTERS.flatMap((chapter) =>
       Object.entries(chapter.generators).map(([name, generate]): [string, Generator] => [
@@ -34,10 +43,41 @@ export class QuestionBankService {
     return [...this.generators.keys()].filter((id) => chapterIdOf(id) === chapterId);
   }
 
+  /**
+   * A question never asked before: from this skill, else from another in the same chapter.
+   * Only when the whole chapter is used up does the skill start over.
+   */
   create(skillId: string, difficulty: Difficulty): Question {
+    const siblings = shuffle(this.skillIds(chapterIdOf(skillId)).filter((id) => id !== skillId));
+    for (const id of [skillId, ...siblings]) {
+      const question = this.unseen(id, difficulty);
+      if (question) return question;
+    }
+    this.seen.forget(skillId);
+    return this.unseen(skillId, difficulty)!;
+  }
+
+  /** The chapter's hand-written problems that have not been asked yet. */
+  takeHard(chapter: Chapter): Question[] {
+    const group = `${chapter.id}.hard`;
+    const fresh = shuffle(chapter.hard).filter((question) => !this.seen.has(group, fingerprint(question)));
+    for (const question of fresh) this.seen.add(group, fingerprint(question));
+    return fresh;
+  }
+
+  /** Tries the asked difficulty first, then the others. */
+  private unseen(skillId: string, difficulty: Difficulty): Question | undefined {
     const generate = this.generators.get(skillId);
     if (!generate) throw new Error('Unknown skill ' + skillId);
-    return { ...generate(difficulty), id: skillId };
+    for (const level of [difficulty, ...DIFFICULTIES.filter((d) => d !== difficulty)]) {
+      for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+        const question = generate(level);
+        if (this.seen.has(skillId, fingerprint(question))) continue;
+        this.seen.add(skillId, fingerprint(question));
+        return { ...question, id: skillId };
+      }
+    }
+    return undefined;
   }
 
   /** Spreads questions evenly over the skills. */

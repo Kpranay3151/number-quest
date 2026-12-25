@@ -17,7 +17,10 @@ import {
 } from '../core/utils/math';
 import { choiceQuestion, numberQuestion } from './questions';
 
-const SMALL_PRIMES = [5, 7, 11, 13, 17, 19, 23];
+const PRIMES = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+
+/** More primes, and so more different questions, as the difficulty rises. */
+const primesFor = (difficulty: number): number[] => PRIMES.slice(0, [7, 14, PRIMES.length][difficulty - 1]);
 
 export const CHAPTERS: Chapter[] = [
   {
@@ -28,7 +31,7 @@ export const CHAPTERS: Chapter[] = [
     puzzles: [0, 1],
     generators: {
       tobin: (d) => {
-        const n = randomInt(3, 15 * d * d);
+        const n = randomInt(3, 60 * d * d);
         return numberQuestion(
           'What is binary ' + n.toString(2) + ' in decimal?',
           n,
@@ -36,7 +39,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       halves: (d) => {
-        const n = randomInt(10, 200 * d * d);
+        const n = randomInt(10, 1000 * d * d);
         let v = n,
           c = 0;
         while (v > 1) {
@@ -50,7 +53,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       ones: (d) => {
-        const n = randomInt(5, 40 * d * d);
+        const n = randomInt(5, 200 * d * d);
         return numberQuestion(
           'How many 1s are in the binary form of ' + n + '?',
           n.toString(2).split('1').length - 1,
@@ -313,7 +316,7 @@ export const CHAPTERS: Chapter[] = [
     days: 4,
     generators: {
       ndiv: (d) => {
-        const n = randomInt(12, 90 * d * d);
+        const n = randomInt(12, 200 * d * d);
         return numberQuestion(
           'How many divisors does ' + n + ' have?',
           divisors(n).length,
@@ -321,7 +324,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       sdiv: (d) => {
-        const n = randomInt(6, 30 * d);
+        const n = randomInt(6, 200 * d);
         return numberQuestion(
           'Sum of all divisors of ' + n + '?',
           divisors(n).reduce((a, b) => a + b),
@@ -329,7 +332,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       lpf: (d) => {
-        const n = randomInt(30, 200 * d * d);
+        const n = randomInt(30, 400 * d * d);
         return numberQuestion(
           'Largest prime factor of ' + n + '?',
           primeFactors(n).at(-1)!,
@@ -337,8 +340,8 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       legendre: (d) => {
-        const p = pickRandom([2, 3, 5]),
-          n = randomInt(10, 40 * d);
+        const p = pickRandom([2, 3, 5, 7, 11, 13]),
+          n = randomInt(10, 200 * d);
         const c = factorialExponent(n, p);
         return numberQuestion(
           'Highest power k with ' + p + '^k dividing ' + n + '!. k = ?',
@@ -347,7 +350,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       zeros: (d) => {
-        const n = randomInt(10, 100 * d * d);
+        const n = randomInt(10, 400 * d * d);
         const c = factorialExponent(n, 5);
         return numberQuestion('Trailing zeros in ' + n + '!?', c, 'Count factors of 5.');
       }
@@ -446,8 +449,8 @@ export const CHAPTERS: Chapter[] = [
     generators: {
       powm: (d) => {
         const a = randomInt(2, 4 * d),
-          e = randomInt(5, 8 * d),
-          m = randomInt(7, 15 * d);
+          e = randomInt(5, 25 * d),
+          m = randomInt(7, 30 * d);
         return numberQuestion(
           a + '^' + e + ' mod ' + m + ' = ?',
           modPow(a, e, m),
@@ -577,11 +580,11 @@ export const CHAPTERS: Chapter[] = [
     days: 5,
     generators: {
       phi: (d) => {
-        const n = randomInt(6, 30 * d * d);
+        const n = randomInt(6, 100 * d * d);
         return numberQuestion('φ(' + n + ') = ?', totient(n), 'Apply n·∏(1 − 1/p).');
       },
       inv: (d) => {
-        const m = pickRandom(SMALL_PRIMES.slice(0, 2 * d + 1)),
+        const m = pickRandom(primesFor(d)),
           a = randomInt(2, m - 1);
         let x = 1;
         while ((a * x) % m !== 1) x++;
@@ -592,7 +595,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       fermat: (d) => {
-        const p = pickRandom(SMALL_PRIMES.slice(0, d + 3)),
+        const p = pickRandom(primesFor(d)),
           a = randomInt(2, p - 1),
           e = randomInt(50, 200 * d);
         return numberQuestion(
@@ -602,7 +605,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       order: (d) => {
-        const p = pickRandom(SMALL_PRIMES.slice(0, d + 3)),
+        const p = pickRandom(primesFor(d)),
           a = randomInt(2, p - 1);
         let k = 1;
         while (modPow(a, k, p) !== 1) k++;
@@ -613,7 +616,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       divide: (d) => {
-        const p = pickRandom(SMALL_PRIMES.slice(1, d + 3)),
+        const p = pickRandom(primesFor(d).slice(1)),
           b = randomInt(2, p - 1),
           q = randomInt(1, p - 1),
           a = (b * q) % p;
@@ -640,8 +643,8 @@ export const CHAPTERS: Chapter[] = [
       two: (d) => {
         let a, b;
         do {
-          a = randomInt(3, 5 + 3 * d);
-          b = randomInt(3, 5 + 3 * d);
+          a = randomInt(3, 5 + 5 * d);
+          b = randomInt(3, 5 + 5 * d);
         } while (gcd(a, b) !== 1);
         const x = randomInt(0, a * b - 1);
         return numberQuestion(
@@ -656,7 +659,10 @@ export const CHAPTERS: Chapter[] = [
               ? [
                   [5, 7, 9],
                   [7, 8, 9],
-                  [5, 9, 11]
+                  [5, 9, 11],
+                  [7, 9, 11],
+                  [8, 9, 11],
+                  [7, 11, 13]
                 ]
               : [
                   [2, 3, 5],
@@ -782,7 +788,7 @@ export const CHAPTERS: Chapter[] = [
     days: 4,
     generators: {
       qr: (d) => {
-        const p = pickRandom(SMALL_PRIMES.slice(1, d + 3)),
+        const p = pickRandom(primesFor(d).slice(1)),
           S = new Set(range(1, p - 1).map((x) => (x * x) % p)),
           a = pickRandom([...S]),
           w = shuffle(range(1, p - 1).filter((x) => !S.has(x))).slice(0, 3);
@@ -794,7 +800,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       proot: (d) => {
-        const p = pickRandom(SMALL_PRIMES.slice(0, d + 3));
+        const p = pickRandom(primesFor(d));
         const g = range(2, p - 1).find(
           (a) => new Set(range(1, p - 1).map((e) => modPow(a, e, p))).size === p - 1
         )!;
@@ -819,7 +825,7 @@ export const CHAPTERS: Chapter[] = [
         );
       },
       euler: (d) => {
-        const p = pickRandom(SMALL_PRIMES.slice(1, d + 3)),
+        const p = pickRandom(primesFor(d).slice(1)),
           a = randomInt(2, p - 1),
           r = modPow(a, (p - 1) / 2, p);
         return numberQuestion(
