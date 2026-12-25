@@ -37,7 +37,7 @@ Without these settings the app runs and saves progress in the browser only.
 | Variable      | Purpose                                                 |
 | ------------- | ------------------------------------------------------- |
 | `MONGODB_URI` | MongoDB connection string                               |
-| `SYNC_KEY`    | Long, random passcode that protects the synced progress |
+| `SYNC_KEY`    | Random passcode, 16+ characters, that protects the sync |
 | `PORT`        | Port to listen on (default 3000)                        |
 
 Set them in your hosting provider. Never commit them.
