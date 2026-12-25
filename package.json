@@ -1,0 +1,43 @@
+{
+  "name": "number-quest",
+  "version": "1.0.0",
+  "description": "A browser game that teaches number theory for competitive programming",
+  "license": "MIT",
+  "author": "Pranay Kesava",
+  "private": true,
+  "engines": {
+    "node": "^22.22.3 || >=24.15.0"
+  },
+  "scripts": {
+    "start": "node dist/node/server/index.js",
+    "build": "ng build && npm run build:server",
+    "build:server": "tsc -p tsconfig.server.json",
+    "dev:client": "ng serve",
+    "dev:server": "npm run build:server && node dist/node/server/index.js",
+    "test": "ng test --watch=false && npm run test:server",
+    "test:server": "npm run build:server && node --test dist/node/test/*.test.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "mongodb": "^7.10.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@types/node": "^22.0.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  },
+  "type": "module"
+}

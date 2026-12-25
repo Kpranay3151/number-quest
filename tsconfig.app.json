@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "include": ["client/src/**/*.ts", "shared/**/*.ts"],
+  "exclude": ["client/src/**/*.spec.ts"]
+}
