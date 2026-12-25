@@ -1,4 +1,5 @@
 import { CHAPTERS } from './course';
+import { LESSONS, PUZZLE_LESSONS } from './lessons';
 import { TRACK_CHAPTER_IDS } from './tracks';
 
 describe('course content', () => {
@@ -21,6 +22,23 @@ describe('course content', () => {
             }
           }
         }
+      }
+    }
+  });
+});
+
+describe('lessons', () => {
+  const all = [...CHAPTERS.flatMap((chapter) => LESSONS[chapter.id] ?? []), ...Object.values(PUZZLE_LESSONS)];
+
+  it('teach every chapter', () => {
+    for (const chapter of CHAPTERS) expect(LESSONS[chapter.id]?.length, chapter.name).toBeGreaterThan(0);
+  });
+
+  it('speak on every beat and offer distinct answers', () => {
+    for (const { heading, beats } of all) {
+      for (const { say, ask } of beats) {
+        expect(say.length, heading).toBeGreaterThan(0);
+        if (ask) expect(new Set(ask.options).size, heading).toBe(ask.options.length);
       }
     }
   });

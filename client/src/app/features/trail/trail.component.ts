@@ -4,6 +4,7 @@ import { TRACK_CHAPTER_IDS, WORLDS } from '../../content/tracks';
 import { ProgressService } from '../../core/services/progress.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionService } from '../../core/services/session.service';
+import { GuideComponent } from '../../shared/guide.component';
 import { MainTabsComponent } from '../../shared/main-tabs.component';
 import { StatsBarComponent } from '../../shared/stats-bar.component';
 
@@ -24,7 +25,7 @@ interface Stone {
 
 @Component({
   selector: 'app-trail',
-  imports: [StatsBarComponent, MainTabsComponent],
+  imports: [StatsBarComponent, MainTabsComponent, GuideComponent],
   templateUrl: './trail.component.html'
 })
 export class TrailComponent {
@@ -50,6 +51,13 @@ export class TrailComponent {
           ? 'Continue this chapter'
           : 'Start your first chapter'
   }));
+
+  protected readonly greeting = computed(() => {
+    const started = this.progressService.progress().xp > 0;
+    return started
+      ? `Welcome back! Next up: ${this.mission().title}.`
+      : 'Hi, I’m Pip. First I show you each idea, then we practise it together.';
+  });
 
   protected readonly worlds = computed(() => {
     let index = 0;

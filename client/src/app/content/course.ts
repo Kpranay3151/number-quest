@@ -26,20 +26,6 @@ export const CHAPTERS: Chapter[] = [
     symbol: '2ⁿ',
     days: 3,
     puzzles: [0, 1],
-    cards: [
-      [
-        'Binary',
-        '13 = 8 + 4 + 1 = 1101. Each place is worth double the place to its right. Example: 10110 = 16 + 4 + 2 = 22.'
-      ],
-      [
-        'Halving',
-        'Halving 1024 ten times gives 1, so log₂ 1024 = 10. Binary search over a million items needs about 20 steps.'
-      ],
-      [
-        'Big-O',
-        'One loop over n is O(n). Two nested loops are O(n²). Halving is O(log n). Trying divisors up to √n is O(√n).'
-      ]
-    ],
     generators: {
       tobin: (d) => {
         const n = randomInt(3, 15 * d * d);
@@ -108,18 +94,6 @@ export const CHAPTERS: Chapter[] = [
     symbol: '÷',
     days: 3,
     puzzles: [2, 3],
-    cards: [
-      ['Division rule', 'a = q×b + r with 0 ≤ r < b. Example: 47 = 6×7 + 5, so 47 mod 7 = 5.'],
-      [
-        'Digit tests',
-        '3 or 9: test the digit sum. 4: test the last two digits. 11: alternate add and subtract digits. Example: 918 has digit sum 18, so 9 divides it.'
-      ],
-      ['Counting multiples', 'Multiples of k from 1 to n: ⌊n/k⌋. From L to R: ⌊R/k⌋ − ⌊(L−1)/k⌋.'],
-      [
-        'Other bases',
-        'To write n in base b, divide by b repeatedly and read the remainders backwards. 25 in base 7: 25 = 3×7 + 4, so 34.'
-      ]
-    ],
     generators: {
       rem: (d) => {
         const a = randomInt(20, 200 * d * d),
@@ -183,12 +157,6 @@ export const CHAPTERS: Chapter[] = [
     symbol: 'gcd',
     days: 4,
     puzzles: [4, 5, 6],
-    cards: [
-      ['Euclid', 'gcd(a,b) = gcd(b, a mod b). Example: gcd(252,105) → gcd(105,42) → gcd(42,21) → 21.'],
-      ['LCM', 'lcm(a,b) = a / gcd(a,b) × b. Divide first to avoid overflow. lcm(12,18) = 12/6 × 18 = 36.'],
-      ['Lists', 'Fold the list: gcd(24,36,60) = gcd(gcd(24,36),60) = gcd(12,60) = 12.'],
-      ['Coprime', 'Two numbers are coprime when their gcd is 1. Consecutive integers are always coprime.']
-    ],
     generators: {
       gcd: (d) => {
         const g = randomInt(2, 6 * d),
@@ -273,12 +241,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Primes and sieve',
     symbol: 'p',
     days: 4,
-    cards: [
-      ['Prime test', 'n > 1 is prime if no d with d² ≤ n divides it. For 97, test only 2, 3, 5, 7.'],
-      ['Sieve', 'List 2..n. Take the next uncrossed p and cross p², p²+p, ... . What survives is prime.'],
-      ['Why start at p²', 'Smaller multiples of p have a smaller factor and are already crossed out.'],
-      ['Cost', 'The sieve runs in O(n log log n), almost linear.']
-    ],
     generators: {
       pickprime: (d) => {
         const all = range(10, 60 * d * d),
@@ -349,12 +311,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Factorisation and divisors',
     symbol: '×',
     days: 4,
-    cards: [
-      ['Unique factorisation', 'Every n > 1 is a product of primes in one way. 360 = 2³·3²·5.'],
-      ['Divisor count', 'Add 1 to each exponent and multiply. 360 has 4·3·2 = 24 divisors.'],
-      ['Divisor sum', 'Multiply (1+p+...+pᵃ) for each prime. For 12: (1+2+4)(1+3) = 28.'],
-      ['Primes in n!', 'Exponent of p in n! is ⌊n/p⌋ + ⌊n/p²⌋ + ... . Zeros at the end of 100!: 20 + 4 = 24.']
-    ],
     generators: {
       ndiv: (d) => {
         const n = randomInt(12, 90 * d * d);
@@ -409,15 +365,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Modular arithmetic',
     symbol: 'mod',
     days: 5,
-    cards: [
-      ['Clock maths', 'a ≡ b (mod m) means they leave the same remainder. 17 ≡ 5 (mod 12).'],
-      [
-        'Reduce early',
-        '(a+b) mod m and (a×b) mod m can use a mod m and b mod m first. 123×456 mod 10 = 3×6 mod 10 = 8.'
-      ],
-      ['Negatives', 'Add m to keep the result non-negative: (3 − 8) mod 7 = 2.'],
-      ['Prefix remainders', 'A subarray sum is divisible by k when two prefix sums share a remainder mod k.']
-    ],
     generators: {
       addm: (d) => {
         const m = randomInt(5, 9 * d),
@@ -496,14 +443,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Fast exponentiation',
     symbol: 'aⁿ',
     days: 3,
-    cards: [
-      [
-        'Square and multiply',
-        'x^13 = x^8 · x^4 · x^1, because 13 = 1101 in binary. Only O(log n) multiplications.'
-      ],
-      ['Loop idea', 'While n > 0: if n is odd, multiply the result by x. Then square x and halve n.'],
-      ['With a modulus', 'Take mod after every multiply so numbers stay small.']
-    ],
     generators: {
       powm: (d) => {
         const a = randomInt(2, 4 * d),
@@ -563,15 +502,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Bézout and Diophantine',
     symbol: 'ax+by',
     days: 4,
-    cards: [
-      ['Bézout', 'Integers x, y exist with a·x + b·y = gcd(a,b). Example: 30·(−1) + 18·2 = 6.'],
-      ['Solvable?', 'a·x + b·y = c has integer solutions exactly when gcd(a,b) divides c.'],
-      [
-        'Back-substitute',
-        'Run Euclid, then rewrite each remainder in terms of a and b, from the last step up.'
-      ],
-      ['All solutions', 'From one (x, y), add b/g to x and subtract a/g from y.']
-    ],
     generators: {
       solvable: (d) => {
         const g = randomInt(2, 3 * d),
@@ -645,21 +575,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Fermat, Euler, inverses',
     symbol: 'φ',
     days: 5,
-    cards: [
-      [
-        'Fermat',
-        'For prime p and a not divisible by p: a^(p−1) ≡ 1 (mod p). So reduce huge exponents mod p−1.'
-      ],
-      [
-        'Euler φ',
-        'φ(n) counts 1..n coprime to n. φ(p) = p−1; multiply n by (1 − 1/p) for each prime p. φ(12) = 4.'
-      ],
-      [
-        'Inverse',
-        'x is the inverse of a mod m if a·x ≡ 1. It exists only if gcd(a,m) = 1. 3·5 = 15 ≡ 1 (mod 7).'
-      ],
-      ['With a prime', 'The inverse of a mod p is a^(p−2). Use it to divide under a modulus.']
-    ],
     generators: {
       phi: (d) => {
         const n = randomInt(6, 30 * d * d);
@@ -721,11 +636,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Chinese remainder theorem',
     symbol: '≡',
     days: 3,
-    cards: [
-      ['The promise', 'With pairwise coprime moduli, the remainders fix x uniquely modulo the product.'],
-      ['Step method', 'x ≡ 2 (mod 3), x ≡ 3 (mod 5): try 3, 8. 8 mod 3 = 2, so x = 8, repeating every 15.'],
-      ['Why it helps', 'Solve a big modulus as several small ones, then join the answers.']
-    ],
     generators: {
       two: (d) => {
         let a, b;
@@ -790,12 +700,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Möbius and counting multiples',
     symbol: 'μ',
     days: 4,
-    cards: [
-      ['Two sets', '|A or B| = |A| + |B| − |both|. Divisible by 2 or 3 up to 30: 15 + 10 − 5 = 20.'],
-      ['Three sets', 'Add singles, subtract pairs, add the triple.'],
-      ['Möbius μ', 'μ(1)=1; μ(n)=0 if a square divides n; otherwise (−1)^(number of primes).'],
-      ['Nth number', 'Count how many are ≤ x using inclusion-exclusion, then binary search on x.']
-    ],
     generators: {
       or2: (d) => {
         const n = randomInt(30, 150 * d),
@@ -876,15 +780,6 @@ export const CHAPTERS: Chapter[] = [
     name: 'Primality, roots, residues',
     symbol: '√',
     days: 4,
-    cards: [
-      [
-        'Primitive root',
-        'g is a primitive root mod p if its powers give every non-zero remainder. 3 works mod 7.'
-      ],
-      ['Quadratic residue', 'a is a residue if x² ≡ a has a solution. Euler test: a^((p−1)/2) ≡ 1.'],
-      ['Fermat liars', 'Some composites pass a^(n−1) ≡ 1 for every coprime a. The smallest is 561.'],
-      ['Miller–Rabin', 'Write n−1 = 2^s·d. Check a^d, then square up to s times, looking for −1.']
-    ],
     generators: {
       qr: (d) => {
         const p = pickRandom(SMALL_PRIMES.slice(1, d + 3)),

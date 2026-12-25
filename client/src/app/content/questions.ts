@@ -1,5 +1,5 @@
 /* Builders for every kind of question. */
-import { ChoiceQuestion, InfoCard, NumberQuestion, OrderQuestion } from '../core/models';
+import { ChoiceQuestion, InfoCard, Lesson, NumberQuestion, OrderQuestion } from '../core/models';
 
 export const numberQuestion = (text: string, answer: number, explanation: string): NumberQuestion => ({
   kind: 'num',
@@ -21,4 +21,4 @@ export const orderQuestion = (text: string, steps: string[]): OrderQuestion => (
   steps
 });
 
-export const infoCard = (heading: string, text: string): InfoCard => ({ kind: 'info', heading, text });
+export const infoCard = (lesson: Lesson): InfoCard => ({ kind: 'info', ...lesson });

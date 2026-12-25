@@ -1,5 +1,6 @@
 /* Hand-built visual puzzles. */
 import { Puzzle } from '../core/models';
+import { PUZZLE_LESSONS } from './lessons';
 import { choiceQuestion, infoCard, orderQuestion } from './questions';
 
 export const PUZZLES: Puzzle[] = [
@@ -8,10 +9,7 @@ export const PUZZLES: Puzzle[] = [
     steps: [
       { kind: 'bits', n: 13 },
       { kind: 'bits', n: 22 },
-      infoCard(
-        'Binary',
-        'Each switch is worth double the one to its right: 16, 8, 4, 2, 1. Every whole number is one unique mix of them.'
-      ),
+      infoCard(PUZZLE_LESSONS.binary),
       choiceQuestion('Which number is 1010 in binary?', '10', ['12', '5', '1010'], '8 + 2 = 10.')
     ]
   },
@@ -19,10 +17,7 @@ export const PUZZLES: Puzzle[] = [
     name: 'Halving and Big-O',
     steps: [
       { kind: 'halve', n: 64 },
-      infoCard(
-        'Logarithm',
-        'The number of halvings needed to reach 1 is log₂ n. It grows very slowly: a million needs only about 20.'
-      ),
+      infoCard(PUZZLE_LESSONS.logarithm),
       choiceQuestion(
         'About how many halvings take 1,000 down to 1?',
         '10',
@@ -47,10 +42,7 @@ export const PUZZLES: Puzzle[] = [
     name: 'Tile rows',
     steps: [
       { kind: 'tiles', n: 12 },
-      infoCard(
-        'Divisor',
-        'd divides n when n tiles fill rows of width d with none left over. We write n mod d = 0.'
-      ),
+      infoCard(PUZZLE_LESSONS.divisor),
       choiceQuestion('17 tiles in rows of 5. How many are left over?', '2', ['3', '5', '0'], '17 = 3×5 + 2.'),
       { kind: 'tiles', n: 16 },
       choiceQuestion(
@@ -91,10 +83,7 @@ export const PUZZLES: Puzzle[] = [
     steps: [
       { kind: 'euclid', a: 30, b: 18 },
       { kind: 'euclid', a: 35, b: 14 },
-      infoCard(
-        'Euclid’s rule',
-        'gcd(a, b) = gcd(b, a mod b). Stop when b is 0; a is the answer. Each cut of squares is one mod step.'
-      ),
+      infoCard(PUZZLE_LESSONS.euclid),
       choiceQuestion(
         'gcd(48, 18) = ?',
         '6',
@@ -113,10 +102,7 @@ export const PUZZLES: Puzzle[] = [
   {
     name: 'Meeting cycles',
     steps: [
-      infoCard(
-        'LCM',
-        'The least common multiple is the first time two cycles line up. lcm(a, b) = a × b ÷ gcd(a, b).'
-      ),
+      infoCard(PUZZLE_LESSONS.lcm),
       choiceQuestion(
         'One bus comes every 4 minutes, another every 6. They leave together now. Next time together?',
         '12 min',

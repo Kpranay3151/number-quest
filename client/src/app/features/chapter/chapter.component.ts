@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, numberAttribute } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LESSONS } from '../../content/lessons';
 import { PUZZLES } from '../../content/puzzles';
 import { infoCard } from '../../content/questions';
 import { FOUNDATION_CHAPTER_ID } from '../../content/tracks';
@@ -40,7 +41,7 @@ interface ChapterStep {
         </button>
       }
     </div>
-    <p class="mute">Two practice sets open the challenge. The challenge opens the test.</p>
+    <p class="mute">The lessons open practice. Two practice sets open the challenge, then the test.</p>
   `
 })
 export class ChapterComponent {
@@ -59,21 +60,20 @@ export class ChapterComponent {
     const chapter = this.chapter();
     const record = this.progressService.chapter(id);
     const progress = this.progressService.progress();
+    /** Questions open after the lessons, unless the learner has already practised. */
+    const taught = record.read || record.sets > 0 || progress.free;
     const skills = this.bank.skillIds(id);
     const start = (config: Omit<SessionConfig, 'returnTo'>) =>
       this.session.start({ ...config, returnTo: ['/chapter', id] });
 
     const learn: ChapterStep = {
       mark: '1',
-      title: `Learn ${chapter.cards.length} ideas with examples`,
+      title: `Watch ${LESSONS[id].length} animated lessons`,
       done: record.read,
       locked: false,
       start: () =>
         start({
-          steps: [
-            ...chapter.cards.map(([heading, text]) => infoCard(heading, text)),
-            ...this.bank.mix(skills, 3, 1)
-          ],
+          steps: [...LESSONS[id].map(infoCard), ...this.bank.mix(skills, 3, 1)],
           done: () => this.progressService.updateChapter(id, (draft) => (draft.read = true))
         })
     };
@@ -84,7 +84,7 @@ export class ChapterComponent {
         mark: '▶',
         title: 'Puzzle: ' + puzzle.name,
         done: !!progress.done[key],
-        locked: false,
+        locked: !taught,
         start: () => start({ steps: puzzle.steps, noBooster: puzzle.noBooster, key })
       };
     });
@@ -93,7 +93,7 @@ export class ChapterComponent {
       mark: '2',
       title: `Practise 10 questions (${record.sets} of ${chapter.days} sets)`,
       done: record.sets >= chapter.days,
-      locked: false,
+      locked: !taught,
       start: () => {
         const difficulty = Math.min(3, 1 + Math.floor(record.sets / Math.max(1, chapter.days / 3)));
         start({

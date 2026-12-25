@@ -4,12 +4,13 @@ import { UPCOMING_TRACKS } from '../../content/tracks';
 import { ProgressService } from '../../core/services/progress.service';
 import { SyncService } from '../../core/services/sync.service';
 import { MainTabsComponent } from '../../shared/main-tabs.component';
+import { SoundControlsComponent } from '../../shared/sound-controls.component';
 import { StatsBarComponent } from '../../shared/stats-bar.component';
 import { BackupComponent } from './backup.component';
 
 @Component({
   selector: 'app-me',
-  imports: [RouterLink, StatsBarComponent, MainTabsComponent, BackupComponent],
+  imports: [RouterLink, StatsBarComponent, MainTabsComponent, BackupComponent, SoundControlsComponent],
   template: `
     <app-stats-bar />
     <h1>My progress</h1>
@@ -41,6 +42,7 @@ import { BackupComponent } from './backup.component';
     <app-backup />
 
     <h2>Settings</h2>
+    <app-sound-controls />
     <button type="button" class="w" (click)="progressService.togglePreview()">
       {{ progressService.progress().free ? '✓ ' : '' }}Preview mode: unlock all chapters
     </button>

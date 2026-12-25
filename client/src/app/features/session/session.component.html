@@ -28,52 +28,72 @@
     }}{{ config.lives ? ' · ❤️ ' + (config.lives - misses()) : '' }}
   </p>
 
-  @for (position of [index()]; track position) {
-    @let step = current();
-    @switch (step.kind) {
-      @case ('info') {
-        <app-info-step [step]="step" />
+  @if (helping()) {
+    <div class="chips">
+      @for (lesson of help(); track lesson.heading) {
+        <button type="button" [attr.aria-pressed]="$index === helpIndex()" (click)="helpIndex.set($index)">
+          {{ lesson.heading }}
+        </button>
       }
-      @case ('mcq') {
-        <app-choice-step
-          [step]="step"
-          [strict]="strict"
-          [booster]="booster"
-          (solved)="solve($event)"
-          (missed)="miss($event)"
-          (revealed)="reveal($event)"
-        />
+    </div>
+    <app-lesson-player [lesson]="help()[helpIndex()] ?? help()[0]" />
+    <button type="button" class="w go" (click)="helping.set(false)">Back to the question</button>
+  } @else if (current().kind !== 'info') {
+    <app-guide [text]="guide()">
+      @if (help().length) {
+        <button type="button" class="plain" (click)="showLesson()">Show me</button>
       }
-      @case ('num') {
-        <app-number-step
-          [step]="step"
-          [strict]="strict"
-          [booster]="booster"
-          (solved)="solve($event)"
-          (missed)="miss($event)"
-          (revealed)="reveal($event)"
-        />
-      }
-      @case ('order') {
-        <app-order-step [step]="step" (solved)="solve($event)" (missed)="miss($event)" />
-      }
-      @case ('euclid') {
-        <app-euclid-step [step]="step" (solved)="solve($event)" />
-      }
-      @case ('bits') {
-        <app-bits-step [step]="step" (solved)="solve($event)" />
-      }
-      @case ('halve') {
-        <app-halve-step [step]="step" (solved)="solve($event)" />
-      }
-      @case ('tiles') {
-        <app-tiles-step [step]="step" (solved)="solve($event)" />
-      }
-    }
+    </app-guide>
   }
 
-  <p id="msg" [class]="messageClass()" aria-live="polite">{{ message() }}</p>
-  @if (canContinue()) {
-    <button type="button" class="w go" (click)="next()">Continue</button>
-  }
+  <div [hidden]="helping()">
+    @for (position of [index()]; track position) {
+      @let step = current();
+      @switch (step.kind) {
+        @case ('info') {
+          <app-lesson-player [lesson]="step" (finished)="lessonDone.set(true)" />
+        }
+        @case ('mcq') {
+          <app-choice-step
+            [step]="step"
+            [strict]="strict"
+            [booster]="booster"
+            (solved)="solve($event)"
+            (missed)="miss($event)"
+            (revealed)="reveal($event)"
+          />
+        }
+        @case ('num') {
+          <app-number-step
+            [step]="step"
+            [strict]="strict"
+            [booster]="booster"
+            (solved)="solve($event)"
+            (missed)="miss($event)"
+            (revealed)="reveal($event)"
+          />
+        }
+        @case ('order') {
+          <app-order-step [step]="step" (solved)="solve($event)" (missed)="miss($event)" />
+        }
+        @case ('euclid') {
+          <app-euclid-step [step]="step" (solved)="solve($event)" />
+        }
+        @case ('bits') {
+          <app-bits-step [step]="step" (solved)="solve($event)" />
+        }
+        @case ('halve') {
+          <app-halve-step [step]="step" (solved)="solve($event)" />
+        }
+        @case ('tiles') {
+          <app-tiles-step [step]="step" (solved)="solve($event)" />
+        }
+      }
+    }
+
+    <p id="msg" [class]="messageClass()" aria-live="polite">{{ message() }}</p>
+    @if (canContinue()) {
+      <button type="button" class="w go" (click)="next()">Continue</button>
+    }
+  </div>
 }
