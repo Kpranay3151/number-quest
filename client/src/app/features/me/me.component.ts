@@ -28,10 +28,13 @@ import { BackupComponent } from './backup.component';
         class="ans2"
         type="password"
         aria-label="Sync passcode"
-        placeholder="Your sync passcode"
-        [value]="sync.passcode"
+        autocomplete="current-password"
+        [placeholder]="sync.hasPasscode() ? 'Passcode saved on this device' : 'Your sync passcode'"
       />
-      <button type="button" class="w" (click)="sync.connect(passcode.value)">Connect</button>
+      <button type="button" class="w" (click)="connect(passcode)">Connect</button>
+      @if (sync.hasPasscode()) {
+        <button type="button" class="w" (click)="sync.forget()">Forget passcode on this device</button>
+      }
       <p class="fact">{{ sync.status() }}</p>
     }
 
@@ -54,6 +57,13 @@ export class MeComponent {
 
   protected readonly tracks = UPCOMING_TRACKS;
   protected readonly confirmingReset = signal(false);
+
+  /** The passcode is never put back into the page once used. */
+  protected connect(field: HTMLInputElement): void {
+    if (!field.value.trim()) return;
+    void this.sync.connect(field.value);
+    field.value = '';
+  }
 
   protected reset(): void {
     if (!this.confirmingReset()) {

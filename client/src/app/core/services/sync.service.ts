@@ -31,10 +31,7 @@ export class SyncService {
 
   readonly available = signal(false);
   readonly status = signal('Not connected');
-
-  get passcode(): string {
-    return this.config.key;
-  }
+  readonly hasPasscode = signal(!!this.config.key);
 
   async start(): Promise<void> {
     try {
@@ -58,7 +55,16 @@ export class SyncService {
     this.config = { key: passcode.trim(), rev: 0 };
     this.connected = false;
     writeStorage(STORAGE_KEY, this.config);
+    this.hasPasscode.set(!!this.config.key);
     await this.pull();
+  }
+
+  forget(): void {
+    this.config = { key: '', rev: 0 };
+    this.connected = false;
+    writeStorage(STORAGE_KEY, this.config);
+    this.hasPasscode.set(false);
+    this.status.set('Not connected');
   }
 
   private async pull(): Promise<void> {
