@@ -1,0 +1,79 @@
+@if (result(); as outcome) {
+  <app-stats-bar />
+  <h1>{{ outcome.passed ? 'Complete' : 'Not passed yet' }}</h1>
+  <div class="big">{{ outcome.score }}%</div>
+  <p>
+    +{{ outcome.xp }} XP · +{{ outcome.coins }} coins{{
+      misses() ? ' · missed skills return in Review tomorrow' : ''
+    }}
+  </p>
+  <button type="button" class="w go" (click)="quit()">
+    {{ outcome.passed ? 'Continue' : 'Practise and retry later' }}
+  </button>
+} @else if (outOfLives()) {
+  <app-stats-bar />
+  <h1>Out of lives</h1>
+  <p>Practise a little, then try again.</p>
+  <button type="button" class="w go" (click)="quit()">Back</button>
+} @else if (config) {
+  <div class="hud">
+    <button type="button" class="plain" aria-label="Quit" (click)="quit()">✕</button>
+    <div class="prog"><i [style.width.%]="(index() / steps.length) * 100"></i></div>
+    <div class="bar">
+      <span>{{ coins() }} coins</span>
+    </div>
+  </div>
+  <p class="mute">
+    {{ config.title ? config.title + ' · ' : '' }}{{ index() + 1 }} of {{ steps.length
+    }}{{ config.lives ? ' · ❤️ ' + (config.lives - misses()) : '' }}
+  </p>
+
+  @for (position of [index()]; track position) {
+    @let step = current();
+    @switch (step.kind) {
+      @case ('info') {
+        <app-info-step [step]="step" />
+      }
+      @case ('mcq') {
+        <app-choice-step
+          [step]="step"
+          [strict]="strict"
+          [booster]="booster"
+          (solved)="solve($event)"
+          (missed)="miss($event)"
+          (revealed)="reveal($event)"
+        />
+      }
+      @case ('num') {
+        <app-number-step
+          [step]="step"
+          [strict]="strict"
+          [booster]="booster"
+          (solved)="solve($event)"
+          (missed)="miss($event)"
+          (revealed)="reveal($event)"
+        />
+      }
+      @case ('order') {
+        <app-order-step [step]="step" (solved)="solve($event)" (missed)="miss($event)" />
+      }
+      @case ('euclid') {
+        <app-euclid-step [step]="step" (solved)="solve($event)" />
+      }
+      @case ('bits') {
+        <app-bits-step [step]="step" (solved)="solve($event)" />
+      }
+      @case ('halve') {
+        <app-halve-step [step]="step" (solved)="solve($event)" />
+      }
+      @case ('tiles') {
+        <app-tiles-step [step]="step" (solved)="solve($event)" />
+      }
+    }
+  }
+
+  <p id="msg" [class]="messageClass()" aria-live="polite">{{ message() }}</p>
+  @if (canContinue()) {
+    <button type="button" class="w go" (click)="next()">Continue</button>
+  }
+}

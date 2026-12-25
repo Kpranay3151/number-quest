@@ -1,0 +1,46 @@
+<app-stats-bar />
+<div class="mission">
+  <b>{{ mission().title }}</b>
+  <p>{{ passed() }} of {{ total }} chapters passed in number theory</p>
+  <button class="w go" type="button" (click)="openChapter(nextId())">{{ mission().action }}</button>
+</div>
+
+@for (world of worlds(); track world.name; let w = $index) {
+  <section [class]="'world w' + (w + 1)">
+    <header>
+      <b>{{ world.name }}</b>
+      <span>{{ world.summary }}</span>
+    </header>
+    <div class="trail">
+      @for (stone of world.stones; track stone.title) {
+        <div class="stop">
+          @if (stone.path) {
+            <svg class="link" viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                [attr.d]="stone.path"
+                fill="none"
+                stroke="var(--line)"
+                stroke-width="10"
+                stroke-dasharray="2 14"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+          }
+          <button
+            type="button"
+            [class]="stone.cssClass"
+            [style.left.%]="stone.x"
+            [disabled]="stone.locked"
+            [attr.aria-label]="stone.title + (stone.locked ? ', locked' : '')"
+            (click)="open(stone)"
+          >
+            {{ stone.label }}
+          </button>
+          <div class="label" [style.left.%]="stone.x">{{ stone.title }}</div>
+        </div>
+      }
+    </div>
+  </section>
+}
+<app-main-tabs />
