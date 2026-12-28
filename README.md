@@ -6,6 +6,7 @@ A browser game that teaches number theory for competitive programming. It works 
 
 - 11 chapters on a trail, from divisibility to primality and residues
 - Visual puzzles, generated practice questions, challenges, chapter tests and mixed exams
+- A warm-up each day on earlier topics, then a second try at past mistakes
 - Spaced review of missed skills, streaks, XP and coins
 - Optional cloud sync of one player's progress, with backup codes as a fallback
 

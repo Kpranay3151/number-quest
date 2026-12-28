@@ -13,6 +13,10 @@ export interface SkillRecord {
   r: number;
   w: number;
   last: string;
+  /** Day the skill was first answered; missing in older saves. */
+  since?: string;
+  /** Day of a mistake not yet put right on a later day; empty once it is. */
+  miss?: string;
 }
 
 /** Key names are part of stored data, so do not rename them. */
@@ -22,8 +26,10 @@ export interface Progress {
   streak: number;
   /** Day of the last session, YYYY-MM-DD. */
   last: string;
-  /** Day the daily challenge was last completed. */
+  /** Day the warm-up quiz was last completed. */
   daily: string;
+  /** Day the mistake review was last completed. */
+  redo?: string;
   /** Stars for puzzles and exams. */
   done: Record<string, number>;
   ch: Record<string, ChapterProgress>;
@@ -59,11 +65,22 @@ const hasProgressShape = hasShape({
   streak: isNumber,
   last: isText,
   daily: isText,
+  redo: isText,
   free: isFlag,
   ep: isNumber,
   done: isRecordOf(isNumber),
   ch: isRecordOf(hasShape({ read: isFlag, sets: isNumber, boss: isFlag, best: isNumber, pass: isFlag })),
-  sk: isRecordOf(hasShape({ box: isNumber, due: isText, r: isNumber, w: isNumber, last: isText }))
+  sk: isRecordOf(
+    hasShape({
+      box: isNumber,
+      due: isText,
+      r: isNumber,
+      w: isNumber,
+      last: isText,
+      since: isText,
+      miss: isText
+    })
+  )
 });
 
 export function isProgress(value: unknown): value is Progress {

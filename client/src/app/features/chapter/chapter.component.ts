@@ -10,6 +10,8 @@ import { SessionService } from '../../core/services/session.service';
 import { Chapter, Question, SessionConfig } from '../../core/models';
 import { StatsBarComponent } from '../../shared/stats-bar.component';
 
+const HARD_PER_CHALLENGE = 3;
+
 interface ChapterStep {
   mark: string;
   title: string;
@@ -143,9 +145,9 @@ export class ChapterComponent {
     return [learn, ...puzzles, practise, challenge, test];
   });
 
-  /** Unused hand-written problems first, topped up with generated ones. */
+  /** A few hand-written problems, topped up with generated ones. */
   private withHardProblems(chapter: Chapter, skills: string[]): Question[] {
-    const hard = this.bank.takeHard(chapter);
+    const hard = this.bank.takeHard(chapter, HARD_PER_CHALLENGE);
     return [...hard, ...this.bank.mix(skills, 10 - hard.length, 3)];
   }
 }

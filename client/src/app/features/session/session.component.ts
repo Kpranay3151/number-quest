@@ -167,7 +167,7 @@ export class SessionComponent {
     if (passed && config.key !== undefined) {
       this.progressService.awardStars(config.key, this.misses() === 0 ? 3 : this.misses() < 3 ? 2 : 1);
     }
-    if (config.daily) this.progressService.completeDaily();
+    if (config.warmup) this.progressService.completeWarmup(config.warmup);
     const xp = passed ? 5 + this.cleanSolves * 3 : this.cleanSolves;
     const coins = passed ? Math.ceil(this.cleanSolves / 2) : 0;
     this.progressService.addReward(xp, coins);

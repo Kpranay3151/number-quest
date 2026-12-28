@@ -346,24 +346,9 @@ a.w {
   background: var(--lime);
   color: #1d1240;
 }
-.tile2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.tile2 button {
-  min-height: 110px;
-  margin: 0;
-  color: #fff;
-  text-align: left;
-  font-size: 1.05rem;
-  border-color: #0004;
-}
-.tile2 .daily {
-  background: var(--deep);
-}
-.tile2 .rev {
+.w.review {
   background: #08706d;
+  color: #fff;
 }
 .board {
   display: grid;

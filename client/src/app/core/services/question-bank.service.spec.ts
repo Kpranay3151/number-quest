@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { TRACK_CHAPTER_IDS } from '../../content/tracks';
+import { ProgressService } from './progress.service';
 import { QuestionBankService } from './question-bank.service';
 
 describe('question bank', () => {
@@ -14,10 +15,13 @@ describe('question bank', () => {
     }
   }, 60000);
 
-  it('offers each hand-written problem only once', () => {
+  it('gets through every hand-written problem before repeating one, even after a reset', () => {
     const bank = TestBed.inject(QuestionBankService);
     const chapter = bank.chapter(1);
-    expect(bank.takeHard(chapter).length).toBe(chapter.hard.length);
-    expect(bank.takeHard(chapter)).toEqual([]);
+    const rounds = Math.floor(chapter.hard.length / 3);
+    const asked = Array.from({ length: rounds }, () => bank.takeHard(chapter, 3)).flat();
+    TestBed.inject(ProgressService).replace();
+    expect(new Set(asked.map((question) => question.text)).size).toBe(rounds * 3);
+    expect(bank.takeHard(chapter, 3).length).toBe(3);
   });
 });

@@ -87,7 +87,17 @@ export const CHAPTERS: Chapter[] = [
         'A loop runs i = 1, 2, 4, 8, ... while i < 500. How many times?',
         9,
         '1 to 256 is 9 values.'
-      )
+      ),
+      numberQuestion('What is the largest number that fits in 8 bits?', 255, '2⁸ − 1.'),
+      numberQuestion('How many 1 bits does 255 have?', 8, '255 = 11111111.'),
+      numberQuestion(
+        'A number is halved, rounding down, until it reaches 1. How many halvings for 100?',
+        6,
+        '100, 50, 25, 12, 6, 3, 1.'
+      ),
+      numberQuestion('How many pairs (i, j) with i < j can be made from 100 items?', 4950, '100 × 99 / 2.'),
+      numberQuestion('What is 13 AND 11 in decimal?', 9, '1101 & 1011 = 1001.'),
+      numberQuestion('What is 1 + 2 + 4 + ... + 64?', 127, 'One less than the next power of two.')
     ]
   },
 
@@ -150,7 +160,21 @@ export const CHAPTERS: Chapter[] = [
         'How many numbers from 1 to 100 have an odd number of divisors?',
         10,
         'Only the squares 1 to 100.'
-      )
+      ),
+      numberQuestion('What is the largest three-digit number divisible by 7?', 994, '7 × 142.'),
+      numberQuestion(
+        'How many numbers from 1 to 200 are divisible by 4 but not by 8?',
+        25,
+        '50 multiples of 4, minus 25 of 8.'
+      ),
+      numberQuestion('What is the sum of the digits of 255 written in base 2?', 8, '11111111.'),
+      numberQuestion('How many digits does 1000 have when written in base 7?', 4, '7³ = 343 and 7⁴ = 2401.'),
+      numberQuestion(
+        'Which digit d makes 5d2 (a three-digit number) divisible by 9?',
+        2,
+        '5 + d + 2 must be a multiple of 9.'
+      ),
+      numberQuestion('How many numbers from 100 to 999 are divisible by 11?', 81, '11 × 10 up to 11 × 90.')
     ]
   },
 
@@ -235,6 +259,28 @@ export const CHAPTERS: Chapter[] = [
         'A 1071 × 462 floor is tiled with the largest equal squares. What is the side?',
         21,
         'gcd(1071, 462) = 21.'
+      ),
+      numberQuestion('What is gcd(123456, 7890)?', 6, 'Euclid: keep replacing the pair with (b, a mod b).'),
+      numberQuestion('What is lcm(1, 2, ..., 10)?', 2520, '2³ × 3² × 5 × 7.'),
+      numberQuestion(
+        'Buses leave every 12, 18 and 30 minutes. They leave together now. After how many minutes again?',
+        180,
+        'lcm(12, 18, 30).'
+      ),
+      numberQuestion(
+        'How many numbers from 1 to 60 share no factor above 1 with 60?',
+        16,
+        'Cross out multiples of 2, 3 and 5.'
+      ),
+      numberQuestion(
+        'What is the largest number that divides 100, 148 and 196 leaving the same remainder?',
+        48,
+        'It divides the differences: gcd(48, 48).'
+      ),
+      numberQuestion(
+        'Two numbers add to 100 and have gcd 20. What is the smaller one, if neither is 20?',
+        40,
+        '20a + 20b with a + b = 5 and gcd(a, b) = 1: 40 and 60.'
       )
     ]
   },
@@ -305,7 +351,17 @@ export const CHAPTERS: Chapter[] = [
         'p and p² + 2 are both prime. What is p?',
         3,
         'For other primes p² + 2 is divisible by 3.'
-      )
+      ),
+      numberQuestion('What is the 10th prime?', 29, '2, 3, 5, 7, 11, 13, 17, 19, 23, 29.'),
+      numberQuestion('What is the largest prime below 100?', 97, '98, 99 are composite; 97 is not.'),
+      numberQuestion('How many primes lie between 50 and 70?', 4, '53, 59, 61, 67.'),
+      numberQuestion(
+        'The sum of two primes is 99. What is their product?',
+        194,
+        'An odd sum needs 2, so the primes are 2 and 97.'
+      ),
+      numberQuestion('What is the largest gap between neighbouring primes below 100?', 8, '89 to 97.'),
+      numberQuestion('How many primes below 100 end in the digit 7?', 6, '7, 17, 37, 47, 67, 97.')
     ]
   },
 
@@ -359,7 +415,17 @@ export const CHAPTERS: Chapter[] = [
       numberQuestion('Smallest number with exactly 6 divisors?', 12, '1,2,3,4,6,12.'),
       numberQuestion('How many divisors of 360 are even?', 18, 'Exponent of 2 has 3 choices: 3·3·2.'),
       numberQuestion('Smallest n such that n! ends in exactly 3 zeros?', 15, '15! has 3 fives.'),
-      numberQuestion('72 × k is a perfect square. Smallest positive k?', 2, '72 = 2³·3².')
+      numberQuestion('72 × k is a perfect square. Smallest positive k?', 2, '72 = 2³·3².'),
+      numberQuestion('How many divisors does 1,000 have?', 16, '1000 = 2³ × 5³, so 4 × 4.'),
+      numberQuestion('What is the sum of all divisors of 28?', 56, '1 + 2 + 4 + 7 + 14 + 28.'),
+      numberQuestion('What is the smallest number with exactly 10 divisors?', 48, '2⁴ × 3 gives 5 × 2.'),
+      numberQuestion('How many zeros does 100! end in?', 24, '20 fives plus 4 extra from 25, 50, 75, 100.'),
+      numberQuestion('How many divisors of 144 are perfect squares?', 6, '1, 4, 9, 16, 36, 144.'),
+      numberQuestion(
+        'Smallest positive k that makes 360 × k a perfect cube?',
+        75,
+        '360 = 2³ × 3² × 5, so k = 3 × 5².'
+      )
     ]
   },
 
@@ -437,7 +503,17 @@ export const CHAPTERS: Chapter[] = [
         'Smallest length of a number made only of 1s that is divisible by 7?',
         6,
         '111111 = 7 × 15873.'
-      )
+      ),
+      numberQuestion('(123 × 456) mod 10 = ?', 8, '3 × 6 = 18.'),
+      numberQuestion('(−17) mod 5, as a value from 0 to 4?', 3, '−17 = 5 × (−4) + 3.'),
+      numberQuestion(
+        "It is 10 o'clock on a 12-hour clock. What hour will it show in 100 hours?",
+        2,
+        '100 mod 12 = 4, and 10 + 4 is 2.'
+      ),
+      numberQuestion('What is the sum 1 + 2 + ... + 100 modulo 9?', 1, '5050 mod 9.'),
+      numberQuestion('What is the smallest positive x with 7x ≡ 1 (mod 10)?', 3, '21 leaves remainder 1.'),
+      numberQuestion('123,456,789 mod 9 = ?', 0, 'The digits add to 45.')
     ]
   },
 
@@ -496,7 +572,17 @@ export const CHAPTERS: Chapter[] = [
     hard: [
       numberQuestion('2^100 mod 7 = ?', 2, '2³ ≡ 1, and 100 mod 3 = 1.'),
       numberQuestion('How many digits does 2^20 have?', 7, '2^20 = 1,048,576.'),
-      numberQuestion('3^(2^3) mod 11 = ?', 5, 'Square three times: 9, 4, 5.')
+      numberQuestion('3^(2^3) mod 11 = ?', 5, 'Square three times: 9, 4, 5.'),
+      numberQuestion('What are the last two digits of 7^100?', 1, '7⁴ ends in 01.'),
+      numberQuestion('2^50 mod 9 = ?', 4, '2⁶ ≡ 1, and 50 mod 6 = 2.'),
+      numberQuestion(
+        'How many multiplications does repeated squaring need to reach x^64 from x?',
+        6,
+        'x², x⁴, x⁸, x¹⁶, x³², x⁶⁴.'
+      ),
+      numberQuestion('What is the last digit of 3^2026?', 9, 'Last digits cycle 3, 9, 7, 1.'),
+      numberQuestion('5^13 mod 13 = ?', 5, 'Fermat: a^p ≡ a.'),
+      numberQuestion('How many digits does 5^10 have?', 7, '5¹⁰ = 9,765,625.')
     ]
   },
 
@@ -569,7 +655,25 @@ export const CHAPTERS: Chapter[] = [
         'a·b − a − b.'
       ),
       numberQuestion('Coins of 5 and 7. What is the largest amount you cannot pay exactly?', 23, '35 − 12.'),
-      numberQuestion('How many amounts cannot be paid with coins of 3 and 5?', 4, '1, 2, 4, 7.')
+      numberQuestion('How many amounts cannot be paid with coins of 3 and 5?', 4, '1, 2, 4, 7.'),
+      numberQuestion(
+        'Coins of 4 and 7. What is the largest amount you cannot pay exactly?',
+        17,
+        '4 × 7 − 4 − 7.'
+      ),
+      numberQuestion('How many amounts cannot be paid with coins of 4 and 5?', 6, '(4 − 1)(5 − 1) / 2.'),
+      numberQuestion('How many pairs of non-negative integers solve 3x + 5y = 100?', 7, 'y = 2, 5, ... 20.'),
+      numberQuestion('In 17x + 5y = 1, what is the smallest positive x?', 3, '17 × 3 = 51 = 1 + 5 × 10.'),
+      numberQuestion(
+        'Jugs of 3 and 5 litres. What is the gcd that says which amounts can be measured?',
+        1,
+        'gcd 1 means every whole litre.'
+      ),
+      numberQuestion(
+        'How many c from 1 to 30 let 6x + 9y = c have integer solutions?',
+        10,
+        'c must be a multiple of 3.'
+      )
     ]
   },
 
@@ -630,7 +734,13 @@ export const CHAPTERS: Chapter[] = [
     hard: [
       numberQuestion('7^222 mod 10 = ?', 9, 'φ(10) = 4 and 222 mod 4 = 2.'),
       numberQuestion('How many fractions k/36 with 1 ≤ k < 36 are already in lowest terms?', 12, 'φ(36).'),
-      numberQuestion('(10!) mod 11 = ?', 10, 'Wilson: (p−1)! ≡ −1.')
+      numberQuestion('(10!) mod 11 = ?', 10, 'Wilson: (p−1)! ≡ −1.'),
+      numberQuestion('What is the inverse of 3 modulo 11?', 4, '3 × 4 = 12 ≡ 1.'),
+      numberQuestion('What is φ(100)?', 40, '100 × 1/2 × 4/5.'),
+      numberQuestion('2^1000 mod 13 = ?', 3, 'Exponent mod 12 is 4, and 16 ≡ 3.'),
+      numberQuestion('How many numbers from 1 to 12 have an inverse modulo 12?', 4, '1, 5, 7, 11.'),
+      numberQuestion('What is the inverse of 10 modulo 17?', 12, '10 × 12 = 120 = 7 × 17 + 1.'),
+      numberQuestion('What are the last two digits of 3^40?', 1, 'φ(100) = 40.')
     ]
   },
 
@@ -697,7 +807,26 @@ export const CHAPTERS: Chapter[] = [
         'Smallest x leaving remainder 5 by 6 and 7 by 8?',
         23,
         'x + 1 is a multiple of lcm(6,8) = 24.'
-      )
+      ),
+      numberQuestion('Smallest x with remainder 1 by 3 and 2 by 5?', 7, 'Check 2, 7: 7 leaves 1 by 3.'),
+      numberQuestion('Smallest x with remainder 3 by 7 and 4 by 9?', 31, 'Step through 4, 13, 22, 31.'),
+      numberQuestion(
+        'Smallest x with remainder 4 by 5, 5 by 6 and 6 by 7?',
+        209,
+        'x + 1 is a multiple of 210.'
+      ),
+      numberQuestion(
+        'Smallest x with remainder 2 by 4 and 4 by 6?',
+        10,
+        'Both conditions agree mod 2; 10 fits.'
+      ),
+      numberQuestion('How many x from 0 to 100 leave 1 by 4 and 2 by 5?', 5, '17, 37, 57, 77, 97.'),
+      numberQuestion(
+        'Eggs counted by 2, 3, 4, 5, 6 leave 1 over, by 7 none. Smallest count?',
+        301,
+        'One more than a multiple of 60 that 7 divides.'
+      ),
+      numberQuestion('Smallest x with remainder 10 by 11 and 12 by 13?', 142, 'x + 1 is a multiple of 143.')
     ]
   },
 
@@ -777,7 +906,25 @@ export const CHAPTERS: Chapter[] = [
         400,
         '1000 − 500 − 200 + 100.'
       ),
-      numberQuestion('Pairs (a,b) with 1 ≤ a,b ≤ 4 and gcd 1?', 11, '16 − 4 − 1.')
+      numberQuestion('Pairs (a,b) with 1 ≤ a,b ≤ 4 and gcd 1?', 11, '16 − 4 − 1.'),
+      numberQuestion('What is μ(30)?', -1, 'Three different primes, so (−1)³.'),
+      numberQuestion(
+        'How many numbers from 1 to 100 are divisible by 2, 3 or 5?',
+        74,
+        '50 + 33 + 20 − 16 − 10 − 6 + 3.'
+      ),
+      numberQuestion(
+        'How many numbers from 1 to 50 are square-free?',
+        31,
+        'Remove multiples of 4, 9, 25 and 49.'
+      ),
+      numberQuestion(
+        'How many numbers from 1 to 1000 share no factor above 1 with 30?',
+        266,
+        'Inclusion–exclusion over 2, 3 and 5.'
+      ),
+      numberQuestion('Pairs (a,b) with 1 ≤ a,b ≤ 6 and gcd 1?', 23, '36 − 9 − 4 − 1 + 1.'),
+      numberQuestion('How many numbers from 1 to 100 are neither squares nor cubes?', 88, '100 − 10 − 4 + 2.')
     ]
   },
 
@@ -838,7 +985,13 @@ export const CHAPTERS: Chapter[] = [
     hard: [
       numberQuestion('How many non-zero squares are there mod 23?', 11, '(p−1)/2.'),
       numberQuestion('How many primitive roots does 11 have?', 4, 'φ(10).'),
-      numberQuestion('Smallest prime factor of 561?', 3, '561 = 3·11·17.')
+      numberQuestion('Smallest prime factor of 561?', 3, '561 = 3·11·17.'),
+      numberQuestion('What is the smallest primitive root of 7?', 3, '3 has order 6.'),
+      numberQuestion('What is the order of 2 modulo 31?', 5, '2⁵ = 32 ≡ 1.'),
+      numberQuestion('How many solutions does x² ≡ 1 (mod 8) have from 0 to 7?', 4, '1, 3, 5, 7.'),
+      numberQuestion('What is the smallest positive x with x² ≡ 2 (mod 7)?', 3, '9 ≡ 2.'),
+      numberQuestion('How many primitive roots does 13 have?', 4, 'φ(12).'),
+      numberQuestion('What is the smallest prime factor of 341?', 11, '341 = 11 × 31.')
     ]
   }
 ];

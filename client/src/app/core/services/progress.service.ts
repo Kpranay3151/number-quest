@@ -1,7 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { Subject } from 'rxjs';
-import { ChapterProgress, Progress } from '../../../../../shared/progress';
+import { ChapterProgress, Progress, SkillRecord } from '../../../../../shared/progress';
 import { TRACK_CHAPTER_IDS } from '../../content/tracks';
+import { WarmupStage } from '../models';
 import { dayKey } from '../utils/date';
 import { readStorage, writeStorage } from '../utils/storage';
 
@@ -19,6 +20,10 @@ const createProgress = (): Progress => ({
   sk: {},
   free: false
 });
+
+/** Day of the skill's unfixed mistake, or empty. Older saves only show it as a reset review box. */
+export const openMistake = (skill: SkillRecord): string =>
+  skill.miss ?? (skill.w > 0 && skill.box === 0 ? (skill.since ?? skill.last) || dayKey(-1) : '');
 
 const newChapterProgress = (): ChapterProgress => ({
   read: false,
@@ -74,8 +79,8 @@ export class ProgressService {
     this.update((draft) => (draft.done[key] = Math.max(stars, draft.done[key] ?? 0)));
   }
 
-  completeDaily(): void {
-    this.update((draft) => (draft.daily = dayKey()));
+  completeWarmup(stage: WarmupStage): void {
+    this.update((draft) => (draft[stage === 'recap' ? 'daily' : 'redo'] = dayKey()));
   }
 
   togglePreview(): void {
@@ -86,12 +91,15 @@ export class ProgressService {
   recordAnswer(skillId: string, correct: boolean): void {
     this.update((draft) => {
       const today = dayKey();
-      const skill = (draft.sk[skillId] ??= { box: 0, due: dayKey(1), r: 0, w: 0, last: '' });
+      const skill = (draft.sk[skillId] ??= { box: 0, due: dayKey(1), r: 0, w: 0, last: '', since: today });
+      skill.since ??= skill.last || today;
       if (!correct) {
-        Object.assign(skill, { w: skill.w + 1, box: 0, due: dayKey(1) });
+        Object.assign(skill, { w: skill.w + 1, box: 0, due: dayKey(1), miss: today });
         return;
       }
       skill.r++;
+      // Getting it right on the day of the mistake is not yet proof it has stuck.
+      if (openMistake(skill) !== today) skill.miss = '';
       if (skill.due <= today) {
         if (skill.last !== today) skill.box = Math.min(REVIEW_GAP_DAYS.length - 1, skill.box + 1);
         skill.due = dayKey(REVIEW_GAP_DAYS[skill.box]);

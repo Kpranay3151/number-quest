@@ -101,6 +101,9 @@ export interface Puzzle {
   steps: Step[];
 }
 
+/** The two short quizzes that open a day. */
+export type WarmupStage = 'recap' | 'mistakes';
+
 export interface SessionConfig {
   steps: Step[];
   /** Route to go to on Quit and Continue. */
@@ -114,6 +117,6 @@ export interface SessionConfig {
   pass?: number;
   /** Where to store the stars. */
   key?: string | number;
-  daily?: boolean;
+  warmup?: WarmupStage;
   done?: (score: number, passed: boolean) => void;
 }

@@ -39,6 +39,10 @@ export class QuestionBankService {
     return this.chapter(chapterIdOf(skillId));
   }
 
+  hasSkill(skillId: string): boolean {
+    return this.generators.has(skillId);
+  }
+
   skillIds(chapterId: number): string[] {
     return [...this.generators.keys()].filter((id) => chapterIdOf(id) === chapterId);
   }
@@ -57,12 +61,17 @@ export class QuestionBankService {
     return this.unseen(skillId, difficulty)!;
   }
 
-  /** The chapter's hand-written problems that have not been asked yet. */
-  takeHard(chapter: Chapter): Question[] {
+  /** Hand-written problems, shuffled: unasked ones first, starting over once all have been used. */
+  takeHard(chapter: Chapter, count: number): Question[] {
     const group = `${chapter.id}.hard`;
-    const fresh = shuffle(chapter.hard).filter((question) => !this.seen.has(group, fingerprint(question)));
-    for (const question of fresh) this.seen.add(group, fingerprint(question));
-    return fresh;
+    const all = shuffle(chapter.hard);
+    let picked = all.filter((question) => !this.seen.has(group, fingerprint(question))).slice(0, count);
+    if (picked.length < count) {
+      this.seen.forget(group);
+      picked = [...picked, ...all.filter((question) => !picked.includes(question))].slice(0, count);
+    }
+    for (const question of picked) this.seen.add(group, fingerprint(question));
+    return picked;
   }
 
   /** Tries the asked difficulty first, then the others. */
@@ -95,13 +104,13 @@ export class QuestionBankService {
 
   dueSkillIds(): string[] {
     const skills = this.progressService.progress().sk;
-    return Object.keys(skills).filter((id) => this.generators.has(id) && skills[id].due <= dayKey());
+    return Object.keys(skills).filter((id) => this.hasSkill(id) && skills[id].due <= dayKey());
   }
 
   /** Skills with misses, worst first. */
   weakSkills(count: number) {
     return Object.entries(this.progressService.progress().sk)
-      .filter(([id, skill]) => skill.w > 0 && this.generators.has(id))
+      .filter(([id, skill]) => skill.w > 0 && this.hasSkill(id))
       .sort(([, a], [, b]) => b.w / (b.w + b.r) - a.w / (a.w + a.r))
       .slice(0, count);
   }
